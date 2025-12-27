@@ -42,18 +42,32 @@
         }
 
         #startBtn {
-            width: 200px;
-            height: 60px;
-            font-size: 24px;
+            width: 150px;
+            height: 50px;
+            font-size: 18px;
+        }
+
+        #muteBtn {
+            width: 150px;
+            height: 50px;
+            font-size: 18px;
+            cursor: pointer;
         }
     </style>
 </head>
 
 <body>
+    <audio id="bgMusic" loop>
+        <source src="/trooper.mp3" type="audio/mpeg">
+    </audio>
+
     <canvas id="tetris" width="240" height="480"></canvas>
 
     <div class="controls">
-        <button id="startBtn">Start Now</button>
+        <div class="row">
+            <button id="startBtn">Start Now</button>
+            <button id="muteBtn">🔊 Music</button>
+        </div>
         <div class="row">
             <button id="leftBtn">←</button>
             <button id="upBtn">↑</button>
@@ -205,6 +219,10 @@
             isPlaying = true;
             intervalId = setInterval(gameLoop, 800);
             draw();
+
+            // Play background music
+            const bgMusic = document.getElementById('bgMusic');
+            bgMusic.play().catch(e => console.log('Audio autoplay prevented:', e));
         }
 
         function stopGame() {
@@ -227,6 +245,18 @@
             if (e.key === 'ArrowDown') drop();
             if (e.key === 'ArrowUp') rotate();
             draw();
+        });
+
+        // Music toggle
+        document.getElementById('muteBtn').addEventListener('click', function () {
+            const bgMusic = document.getElementById('bgMusic');
+            if (bgMusic.muted) {
+                bgMusic.muted = false;
+                this.textContent = '🔊 Music';
+            } else {
+                bgMusic.muted = true;
+                this.textContent = '🔇 Muted';
+            }
         });
 
         draw(); // initial empty board
