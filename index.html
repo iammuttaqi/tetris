@@ -83,6 +83,61 @@
       right: 1em;
     }
 
+    .btn-start {
+      background-color: #4CAF50;
+      color: white;
+      padding: 18px 36px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 10px 0;
+      width: 90%;
+    }
+
+    .btn-start:hover {
+      background-color: #45a049;
+    }
+
+    .btn-start:active {
+      background-color: #3d8b40;
+    }
+
+    .controls {
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .control-row {
+      margin: 5px 0;
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-control {
+      background-color: #2196F3;
+      color: white;
+      padding: 20px 25px;
+      font-size: 1.5em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      min-width: 60px;
+      user-select: none;
+    }
+
+    .btn-control:hover {
+      background-color: #0b7dda;
+    }
+
+    .btn-control:active {
+      background-color: #0968b8;
+      transform: scale(0.95);
+    }
+
     @media screen and (min-width: 0px) and (min-height: 0px) {
       #tetris {
         font-size: 0.75em;
@@ -102,6 +157,17 @@
       #canvas {
         width: 100px;
         height: 200px;
+      }
+
+      .btn-start {
+        font-size: 0.9em;
+        padding: 12px 20px;
+      }
+
+      .btn-control {
+        font-size: 1.1em;
+        padding: 12px 15px;
+        min-width: 45px;
       }
     }
 
@@ -126,6 +192,17 @@
         width: 150px;
         height: 300px;
       }
+
+      .btn-start {
+        font-size: 1.1em;
+        padding: 16px 30px;
+      }
+
+      .btn-control {
+        font-size: 1.4em;
+        padding: 18px 22px;
+        min-width: 55px;
+      }
     }
 
     /* 15px chunks */
@@ -149,6 +226,17 @@
         width: 200px;
         height: 400px;
       }
+
+      .btn-start {
+        font-size: 1.2em;
+        padding: 18px 36px;
+      }
+
+      .btn-control {
+        font-size: 1.5em;
+        padding: 20px 25px;
+        min-width: 60px;
+      }
     }
 
     /* 20px chunks */
@@ -171,6 +259,17 @@
       #canvas {
         width: 250px;
         height: 500px;
+      }
+
+      .btn-start {
+        font-size: 1.3em;
+        padding: 20px 40px;
+      }
+
+      .btn-control {
+        font-size: 1.7em;
+        padding: 22px 28px;
+        min-width: 65px;
       }
     }
 
@@ -252,9 +351,44 @@
   <div id="tetris">
     <div id="menu">
       <p id="start"><a href="javascript:play();">Press Space to Play.</a></p>
+      <button class="btn-start" onclick="play();">Start Now</button>
       <p><canvas id="upcoming"></canvas></p>
       <p>score <span id="score">00000</span></p>
       <p>rows <span id="rows">0</span></p>
+      <div class="controls">
+        <div class="control-row">
+          <button class="btn-control" id="btn-up">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="4"
+              stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+            </svg>
+
+          </button>
+        </div>
+        <div class="control-row">
+          <button class="btn-control" id="btn-left">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="4"
+              stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+            </svg>
+
+          </button>
+          <button class="btn-control" id="btn-down">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="4"
+              stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+            </svg>
+
+          </button>
+          <button class="btn-control" id="btn-right">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="4"
+              stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+            </svg>
+
+          </button>
+        </div>
+      </div>
     </div>
     <canvas id="canvas">
       Sorry, this example cannot be run because your browser does not support the &lt;canvas&gt; element
@@ -413,6 +547,15 @@
     function addEvents() {
       document.addEventListener('keydown', keydown, false);
       window.addEventListener('resize', resize, false);
+      canvas.addEventListener('touchstart', handleTouchStart, false);
+      canvas.addEventListener('touchmove', handleTouchMove, false);
+      canvas.addEventListener('touchend', handleTouchEnd, false);
+
+      // Control button events
+      get('btn-up').addEventListener('click', function () { if (playing) actions.push(DIR.UP); });
+      get('btn-down').addEventListener('click', function () { if (playing) actions.push(DIR.DOWN); });
+      get('btn-left').addEventListener('click', function () { if (playing) actions.push(DIR.LEFT); });
+      get('btn-right').addEventListener('click', function () { if (playing) actions.push(DIR.RIGHT); });
     }
 
     function resize(event) {
@@ -443,6 +586,75 @@
       }
       if (handled)
         ev.preventDefault(); // prevent arrow keys from scrolling the page (supported in IE9+ and all other browsers)
+    }
+
+    //-------------------------------------------------------------------------
+    // TOUCH CONTROLS
+    //-------------------------------------------------------------------------
+
+    var touchStartX = null;
+    var touchStartY = null;
+    var touchStartTime = null;
+    var MIN_SWIPE_DISTANCE = 30;
+    var TAP_TIMEOUT = 200;
+
+    function handleTouchStart(ev) {
+      ev.preventDefault();
+      var touch = ev.touches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      touchStartTime = timestamp();
+    }
+
+    function handleTouchMove(ev) {
+      ev.preventDefault();
+    }
+
+    function handleTouchEnd(ev) {
+      ev.preventDefault();
+
+      if (touchStartX === null || touchStartY === null) {
+        return;
+      }
+
+      var touch = ev.changedTouches[0];
+      var touchEndX = touch.clientX;
+      var touchEndY = touch.clientY;
+      var touchDuration = timestamp() - touchStartTime;
+
+      var deltaX = touchEndX - touchStartX;
+      var deltaY = touchEndY - touchStartY;
+
+      var absDeltaX = Math.abs(deltaX);
+      var absDeltaY = Math.abs(deltaY);
+
+      if (!playing) {
+        // Tap to start game
+        if (touchDuration < TAP_TIMEOUT && absDeltaX < MIN_SWIPE_DISTANCE && absDeltaY < MIN_SWIPE_DISTANCE) {
+          play();
+        }
+      } else {
+        // Quick tap = rotate
+        if (touchDuration < TAP_TIMEOUT && absDeltaX < MIN_SWIPE_DISTANCE && absDeltaY < MIN_SWIPE_DISTANCE) {
+          actions.push(DIR.UP);
+        }
+        // Horizontal swipe
+        else if (absDeltaX > absDeltaY && absDeltaX > MIN_SWIPE_DISTANCE) {
+          if (deltaX > 0) {
+            actions.push(DIR.RIGHT);
+          } else {
+            actions.push(DIR.LEFT);
+          }
+        }
+        // Vertical swipe down = drop faster
+        else if (absDeltaY > absDeltaX && absDeltaY > MIN_SWIPE_DISTANCE && deltaY > 0) {
+          actions.push(DIR.DOWN);
+        }
+      }
+
+      touchStartX = null;
+      touchStartY = null;
+      touchStartTime = null;
     }
 
     //-------------------------------------------------------------------------
